@@ -43,21 +43,43 @@
     </nav>
 
     <!-- HERO -->
-    <section class="w-full bg-gradient-to-tr from-sky-100 to-white py-32 px-6 md:px-16 mt-10">
-        <div class="max-w-4xl mx-auto text-center space-y-6">
-            <h1 class="text-4xl md:text-5xl font-extrabold text-sky-700 drop-shadow-sm">
-                Paket Konsultasi
-            </h1>
-            <p class="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto">
-                Dapatkan layanan konsultasi terbaik dari tenaga kesehatan profesional,
-                khusus untuk Anda dan keluarga.
-            </p>
+    <section class="w-full relative py-32 px-6 md:px-16 mt-10" 
+             style="background-color: #f0f9ff;
+                    background-image: radial-gradient(#bae6fd 1px, transparent 0);
+                    background-size: 25px 25px;">
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            
+            <div class="space-y-6 text-center md:text-left">
+
+                <span class="inline-block px-4 py-1 text-sm font-semibold tracking-wider text-sky-700 uppercase bg-sky-200 rounded-full shadow-md">
+                    Layanan Kesehatan Profesional
+                </span>
+                
+                <h1 class="text-5xl md:text-6xl font-extrabold text-sky-700 leading-tight drop-shadow-sm">
+                    Pilih <span class="text-sky-900">Paket Konsultasi Ideal</span> untuk anak anda
+                </h1>
+                
+                <p class="text-gray-600 text-xl leading-relaxed max-w-lg mx-auto md:mx-0">
+                    Dapatkan pendampingan eksklusif dari tim dokter, bidan, dan ahli gizi yang berdedikasi melalui layanan tatap muka atau telekonsultasi yang fleksibel dan terpercaya.
+                </p>
+            </div>
+
+          <div class="flex justify-center md:justify-end">
+    <div class="relative w-full max-w-4xl aspect-video rounded-3xl bg-sky-200 shadow-2xl overflow-hidden p-8 border-4 border-sky-300">
+        <!-- Menambahkan gambar yang lebih besar -->
+        <img src="konsultasi.jpg" alt="Ilustrasi Keluarga Sehat" class="w-full h-full object-cover">
+    </div>
+</div>
+
+
+            
         </div>
     </section>
 
     <!-- LIST PAKET (CARD) -->
     <section class="w-full py-16 px-6 md:px-16">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
 
             @foreach($paket as $p)
             <div class="bg-white border border-sky-100 rounded-2xl shadow-xl 
@@ -66,24 +88,24 @@
 
                 <!-- ICON -->
                 <div class="w-14 h-14 bg-sky-100 rounded-2xl flex items-center justify-center shadow mb-5">
-                    <img src="https://www.svgrepo.com/show/532444/health.svg" class="w-8" />
+                    <img src="stethoscope.png" class="w-8" />
                 </div>
 
                 <!-- TITLE -->
-                <h3 class="text-2xl font-bold text-sky-700">{{ $p->nama_paket }}</h3>
+                <h3 class="text-2xl font-bold text-sky-700">{{ $p['nama'] }}</h3>
 
                 <!-- DESCRIPTION -->
                 <p class="text-gray-500 mt-3 text-sm flex-1">
-                    {{ $p->deskripsi ?? 'Layanan konsultasi profesional untuk kebutuhan kesehatan keluarga Anda.' }}
+                    {{ $p['deskripsi'] ?? 'Layanan konsultasi profesional untuk kebutuhan kesehatan keluarga Anda.' }}
                 </p>
 
                 <!-- PRICE -->
                 <p class="text-3xl font-extrabold text-sky-700 mt-6">
-                    Rp {{ number_format($p->harga, 0, ',', '.') }}
+                    Rp {{ number_format($p['harga'], 0, ',', '.') }}
                 </p>
 
                 <!-- BUTTON -->
-                <a href="{{ route('konsultasi.pilih', $p->id) }}"
+                <a href="{{ route('konsultasi.pilih', $p['id']) }}"
                     class="mt-6 w-full text-center px-6 py-3 bg-sky-500 hover:bg-sky-600 text-white font-semibold 
                            rounded-xl shadow-md hover:shadow-xl transition-all">
                     Pilih Paket
@@ -109,21 +131,6 @@
                     Platform digital untuk membantu kader posyandu dan masyarakat dalam meningkatkan
                     pelayanan kesehatan ibu & anak di Indonesia.
                 </p>
-
-                <div class="mt-6">
-                    <p class="font-semibold mb-2">Ikuti Kami</p>
-                    <div class="flex space-x-4">
-                        <a href="#" class="bg-white text-sky-600 p-2 rounded-full hover:scale-110 transition">
-                            <img src="https://www.svgrepo.com/show/521725/facebook.svg" class="w-5 h-5" />
-                        </a>
-                        <a href="#" class="bg-white text-sky-600 p-2 rounded-full hover:scale-110 transition">
-                            <img src="https://www.svgrepo.com/show/521713/instagram.svg" class="w-5 h-5" />
-                        </a>
-                        <a href="#" class="bg-white text-sky-600 p-2 rounded-full hover:scale-110 transition">
-                            <img src="https://www.svgrepo.com/show/521711/youtube.svg" class="w-5 h-5" />
-                        </a>
-                    </div>
-                </div>
             </div>
 
             <div>

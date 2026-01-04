@@ -1,25 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Aplikasi Saya')</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>@yield('title', 'Posyandu Sehat')</title>
+
+    {{-- Tailwind --}}
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    {{-- Google Font: Poppins --}}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    {{-- Global Font Setup --}}
+    <style>
+        * {
+            font-family: "Poppins", sans-serif !important;
+        }
+
+        input:disabled,
+        textarea:disabled,
+        select:disabled {
+            opacity: 1 !important;
+            color: #111 !important;
+        }
+    </style>
 </head>
-<body style="background-color: #f8f9fa;">
+<body class="bg-gray-100 text-gray-800">
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand" href="{{ route('dashboard') }}">Aplikasi Saya</a>
-            @auth
-                <a href="{{ route('logout') }}" class="btn btn-light btn-sm">Logout</a>
-            @endauth
-        </div>
-    </nav>
+    {{-- Sidebar / Navbar berdasarkan role --}}
+    @if(auth()->check() && auth()->user()->role === 'kader')
+        @include('sidebar')
+    @else
+        @include('layouts.navbar1')
+    @endif
 
-    <div class="container mt-4">
+    {{-- Konten Utama --}}
+    <main class="ml-60 p-6 pt-24">
         @yield('content')
-    </div>
+    </main>
+
+    {{-- Script Tambahan --}}
+    @stack('scripts')
 
 </body>
 </html>

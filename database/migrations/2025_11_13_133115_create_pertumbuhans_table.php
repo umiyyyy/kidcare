@@ -8,7 +8,7 @@ return new class extends Migration {
     public function up(): void {
         Schema::create('pertumbuhans', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('anak_id')->constrained('anaks')->onDelete('cascade');
+            $table->foreignId('anak_id')->constrained('balitas')->onDelete('cascade');
             $table->float('berat_badan'); // kg
             $table->float('tinggi_badan'); // cm
             $table->date('tanggal_ukur');

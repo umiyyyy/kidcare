@@ -44,7 +44,7 @@
       <form action="{{ route('login.post') }}" method="POST" class="space-y-4">
         @csrf
 
-        <!-- Pesan flash sukses / error -->
+        <!-- Flash message -->
         @if(session('success'))
           <div class="p-3 text-green-700 bg-green-100 rounded-md">{{ session('success') }}</div>
         @endif
@@ -52,22 +52,22 @@
           <div class="p-3 text-red-700 bg-red-100 rounded-md">{{ session('error') }}</div>
         @endif
 
-        <!-- Input Email -->
-        <input type="email" name="email" placeholder="Email" value="{{ old('email') }}"
+        <!-- Email -->
+        <input type="email" name="email" placeholder="Email" value="{{ old('email') }}" required
           class="w-full p-3 rounded-md border border-sky-200 focus:ring-2 focus:ring-sky-400 bg-blue-50/80 placeholder-sky-400" />
         @error('email')
           <div class="text-red-600 text-sm mt-1">{{ $message }}</div>
         @enderror
 
-        <!-- Input Password + Toggle -->
+        <!-- Password -->
         <div class="relative">
-          <input id="password" type="password" name="password" placeholder="Password"
+          <input id="password" type="password" name="password" placeholder="Password" required
             class="w-full p-3 rounded-md border border-sky-200 focus:ring-2 focus:ring-sky-400 bg-blue-50/80 placeholder-sky-400 pr-10" />
           @error('password')
             <div class="text-red-600 text-sm mt-1">{{ $message }}</div>
           @enderror
 
-          <!-- Tombol Lihat/Sembunyi -->
+          <!-- Tombol toggle password -->
           <button type="button" 
             onclick="togglePassword()" 
             class="absolute inset-y-0 right-3 flex items-center text-sky-500 hover:text-sky-700">
@@ -80,6 +80,7 @@
           </button>
         </div>
 
+        <!-- Tombol Login -->
         <button type="submit"
           class="w-full bg-sky-500 hover:bg-sky-600 text-white font-semibold p-3 rounded-md transition-all">
           Login
@@ -90,52 +91,23 @@
         Belum punya akun?
         <a href="{{ route('register') }}" class="text-sky-600 hover:underline font-semibold">Daftar</a>
       </p>
-
-      <div class="flex items-center my-4">
-        <hr class="flex-1 border-sky-200">
-        <span class="px-3 text-black-500 text-sm">atau</span>
-        <hr class="flex-1 border-black-200">
-      </div>
-
-      <button
-        class="w-full border border-sky-200 flex items-center justify-center gap-3 py-2 rounded-md bg-blue-50 hover:bg-blue-100 transition">
-        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5">
-        <span class="text-sky-700 font-medium">Masuk dengan Google</span>
-      </button>
     </div>
   </div>
 
-  <!-- SCRIPT: Toggle Password -->
+  <!-- SCRIPT Toggle Password -->
   <script>
     function togglePassword() {
       const passwordInput = document.getElementById('password');
       const eyeIcon = document.getElementById('eyeIcon');
-      if (passwordInput.type === 'password') {
+      if(passwordInput.type === 'password') {
         passwordInput.type = 'text';
-        eyeIcon.innerHTML = `
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7
-               0.558-1.776 1.63-3.354 3.042-4.617m3.395-2.003A9.96 9.96 0 0112 5
-               c4.478 0 8.268 2.943 9.542 7-.408 1.303-1.066 2.5-1.93 3.523M15 12a3 3 0 11-6 0
-               3 3 0 016 0z" />
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M3 3l18 18" />
-        `;
+        eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7 0.558-1.776 1.63-3.354 3.042-4.617m3.395-2.003A9.96 9.96 0 0112 5c4.478 0 8.268 2.943 9.542 7-.408 1.303-1.066 2.5-1.93 3.523M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3l18 18" />`;
       } else {
         passwordInput.type = 'password';
-        eyeIcon.innerHTML = `
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-            d="M2.458 12C3.732 7.943 7.523 5 12 5
-               c4.478 0 8.268 2.943 9.542 7
-               -1.274 4.057-5.064 7-9.542 7
-               -4.477 0-8.268-2.943-9.542-7z" />
-        `;
+        eyeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />`;
       }
     }
   </script>
 
 </body>
 </html>
-

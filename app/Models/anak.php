@@ -9,17 +9,35 @@ class Anak extends Model
 {
     use HasFactory;
 
-    protected $table = 'anaks'; // nama tabel di database
     protected $fillable = [
         'user_id',
-        'nama',
+        'usia',
+        'nama_anak',
         'jenis_kelamin',
         'tanggal_lahir',
+        'berat_badan',
+        'tinggi_badan',
+        'foto'
     ];
 
-    // Relasi ke pertumbuhan
-    public function pertumbuhans()
+    public function user()
     {
-        return $this->hasMany(Pertumbuhan::class);
+        return $this->belongsTo(User::class);
     }
+
+    // ✅ Relasi ke tabel gizi
+    public function gizi()
+    {
+        return $this->hasOne(Gizi::class, 'anak_id');
+    }
+
+    // ✅ Relasi ke tabel kunjungan
+    public function kunjungan()
+    {
+        return $this->hasMany(Kunjungan::class, 'anak_id');
+    }
+    public function timbangan()
+{
+    return $this->hasMany(InputTimbangan::class, 'id_anak');
+}
 }

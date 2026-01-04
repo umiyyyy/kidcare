@@ -1,129 +1,156 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menu Gizi Anak</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    /* Animasi fade-in & scale untuk menu-item */
-    .menu-item {
-      transition: all 0.5s ease;
-    }
-    .menu-item.opacity-0 {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    .menu-item:not(.opacity-0) {
-      opacity: 1;
-      transform: scale(1);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Gizi Anak - Posyandu Sehat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/6/6b/Logo_posyandu.png" />
+    <style>
+        .liked i { color: #f43f5e; } /* Heart merah */
+        .saved i { color: #0ea5e9; } /* Bookmark biru */
+    </style>
 </head>
-<body class="bg-gray-100 text-gray-800">
+<body class="bg-white text-gray-900">
 
-  <!-- Header / Navbar -->
-  <nav class="bg-white/80 backdrop-blur-md shadow-md fixed w-full top-0 z-10">
+<nav class="bg-white/90 backdrop-blur-md shadow-md fixed w-full top-0 z-20">
     <div class="w-full px-6 md:px-12 py-4 flex justify-between items-center">
-      <div class="flex items-center space-x-2">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Logo_posyandu.png" class="w-10" alt="Logo" />
-        <h1 class="text-xl font-bold text-sky-700">Posyandu Sehat</h1>
-      </div>
-
-      <div class="space-x-6 hidden md:flex">
-        <a href="{{ route('home') }}" class="text-gray-700 hover:text-sky-600 font-medium">Beranda</a>
-        <a href="#" class="text-gray-700 hover:text-sky-600 font-medium">Konsultasi</a>
-        <a href="#" class="text-gray-700 hover:text-sky-600 font-medium">Cek</a>
-        <a href="#" class="text-gray-700 hover:text-sky-600 font-medium">Tentang</a>
-        <a href="#" class="text-gray-700 hover:text-sky-600 font-medium">Kontak</a>
-      </div>
-
-      <div class="space-x-3 flex items-center">
-        @guest
-          <a href="{{ route('login') }}" class="px-4 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-600 font-semibold transition">Login</a>
-          <a href="{{ route('register') }}" class="px-4 py-2 border border-sky-400 text-sky-600 rounded-md hover:bg-sky-50 font-semibold transition">Daftar</a>
-        @else
-          <span class="text-gray-800 font-semibold">Halo, {{ Auth::user()->name }}!</span>
-          <form method="POST" action="{{ route('logout') }}" class="inline">@csrf
-            <button type="submit" class="px-4 py-2 border border-red-500 text-red-500 rounded-md hover:bg-red-100 font-semibold transition">Logout</button>
-          </form>
-        @endguest
-      </div>
-    </div>
-  </nav>
-
-  <!-- Spacer -->
-  <div class="pt-24"></div>
-
-  <!-- Hero Section -->
-  <section class="relative bg-cover bg-center h-64" style="background-image: url('https://img.freepik.com/free-photo/children-eating-healthy-food_23-2148394802.jpg');">
-    <div class="absolute inset-0 bg-blue-700 bg-opacity-50 flex items-center justify-center">
-      <h2 class="text-white text-4xl font-bold drop-shadow-lg">Menu Gizi Anak</h2>
-    </div>
-  </section>
-
-  <!-- Konten Utama -->
-  <main class="max-w-6xl mx-auto py-10 px-4">
-
-    <!-- Filter Menu -->
-    <div class="mb-6 flex flex-wrap gap-3">
-      <button onclick="filterMenu('6–8 Bulan', this)" class="filter-btn px-4 py-2 bg-sky-500 text-white rounded-full transition duration-300 hover:bg-sky-600">6–8 Bulan</button>
-      <button onclick="filterMenu('9–12 Bulan', this)" class="filter-btn px-4 py-2 bg-sky-500 text-white rounded-full transition duration-300 hover:bg-sky-600">9–12 Bulan</button>
-      <button onclick="filterMenu('1–2 Tahun', this)" class="filter-btn px-4 py-2 bg-sky-500 text-white rounded-full transition duration-300 hover:bg-sky-600">1–2 Tahun</button>
-      <button onclick="filterMenu('All', this)" class="filter-btn px-4 py-2 bg-gray-300 text-gray-800 rounded-full transition duration-300 hover:bg-gray-400">Semua</button>
-    </div>
-
-    <!-- Grid Menu -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-      @foreach([
-        ['Omelet Sayur Mini', '6–8 Bulan', 'https://www.masakapahariini.com/wp-content/uploads/2021/04/omelet-sayur-mini.jpg'],
-        ['Puree Kentang Wortel', '6–8 Bulan', 'https://www.masakapahariini.com/wp-content/uploads/2021/04/puree-kentang-wortel.jpg'],
-        ['Tim Hati Ayam', '6–8 Bulan', 'https://www.masakapahariini.com/wp-content/uploads/2020/12/tim-hati-ayam.jpg'],
-        ['Bubur Ayam Wortel', '9–12 Bulan', 'https://example.com/bubur-ayam-wortel.jpg'],
-        ['Puding Buah', '1–2 Tahun', 'https://example.com/puding-buah.jpg']
-      ] as $menu)
-      <div class="bg-white rounded-xl shadow-md overflow-hidden transform transition duration-500 hover:scale-105 hover:shadow-2xl hover:bg-sky-50 menu-item" data-usia="{{ $menu[1] }}">
-        <img src="{{ $menu[2] }}" alt="{{ $menu[0] }}" class="w-full h-48 object-cover">
-        <div class="p-4">
-          <h3 class="text-xl font-bold mb-2 text-blue-700 drop-shadow-sm">{{ $menu[0] }}</h3>
-          <span class="inline-block bg-sky-200 text-sky-800 px-2 py-1 rounded-full text-sm font-medium mb-2">{{ $menu[1] }}</span>
-          <p class="text-gray-600 mb-2">Menu bergizi untuk perkembangan anak sesuai usia.</p>
-          <a href="#" class="text-blue-600 hover:underline font-medium">Lihat Resep →</a>
+        <div class="flex items-center space-x-2">
+            <button onclick="history.back()" class="flex items-center text-sky-700 hover:text-sky-600 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <h1 class="text-xl font-bold text-sky-700">Menu Gizi Anak</h1>
         </div>
-      </div>
-      @endforeach
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Logo_posyandu.png" class="w-10" alt="Logo " />
     </div>
-  </main>
+</nav>
+<!-- Hero / Header Section -->
+<section class="w-full bg-gradient-to-tr from-sky-50 to-white pt-28 pb-16 px-6 md:px-16">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6 text-center md:text-left">
+            <span class="inline-block px-4 py-1 text-sm font-semibold tracking-wider text-sky-700 uppercase bg-sky-200 rounded-full shadow-md">
+                Tumbuh Kembang Optimal
+            </span>
+            <h2 class="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight drop-shadow-sm">
+                Inspirasi Resep MPASI & <span class="text-sky-700">Gizi Terukur</span>
+            </h2>
+            <p class="text-gray-600 text-xl leading-relaxed max-w-lg mx-auto md:mx-0">
+                Temukan ratusan resep makanan sehat, lezat, dan aman, yang disesuaikan secara ilmiah berdasarkan usia dan kebutuhan gizi spesifik anak Anda.
+            </p>
+        </div>
+        <div class="flex justify-center md:justify-end">
+            <div class="relative w-full max-w-md aspect-square rounded-3xl bg-sky-100 shadow-2xl shadow-sky-200/50 p-10 border-4 border-sky-300">
+                <div class="flex flex-col items-center justify-center h-full text-sky-700 text-2xl font-medium">
+                    <i class="fas fa-utensils fa-5x text-sky-500"></i>
+                    <p class="mt-4 text-center text-sm text-gray-600">
+                        [Ilustrasi Makanan Sehat Anak]
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-  <!-- Script Filter & Active Button -->
-  <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
+<main class="max-w-7xl mx-auto px-6 py-28">
 
+    <!-- Filter Usia -->
+    <div class="flex flex-wrap gap-3 mb-8">
+        <button onclick="filterMenu('6–8 Bulan', this)" class="filter-btn bg-gray-200 text-gray-700 px-5 py-2 rounded-full font-semibold hover:bg-sky-100 transition">6–8 Bulan</button>
+        <button onclick="filterMenu('9–11 Bulan', this)" class="filter-btn bg-gray-200 text-gray-700 px-5 py-2 rounded-full font-semibold hover:bg-sky-100 transition">9–11 Bulan</button>
+        <button onclick="filterMenu('12+ Bulan', this)" class="filter-btn bg-gray-200 text-gray-700 px-5 py-2 rounded-full font-semibold hover:bg-sky-100 transition">12+ Bulan</button>
+        
+    </div>
+
+    <div id="menuGrid" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        @php
+            
+    $menus = [
+    1 => ['judul'=>'Omelet Sayur Mini','gambar'=>'omeletsayur.png','usia'=>'9–11 Bulan'],
+    2 => ['judul'=>'Bubur Ayam Halus','gambar'=>'buburayamhalus.png','usia'=>'6–8 Bulan'],
+    3 => ['judul'=>'Rolade Ayam Sayur','gambar'=>'roladeayamsayur.jpg','usia'=>'12+ Bulan'],
+    8 => ['judul'=>'Bubur Labu Bayi','gambar'=>'buburlabubayi.png','usia'=>'6–8 Bulan'],
+    9 => ['judul'=>'Bubur Beras Merah','gambar'=>'buburberasmerah.png','usia'=>'6–8 Bulan'],
+    10 => ['judul'=>'Puding Roti Bayi','gambar'=>'https://www.masakapahariini.com/wp-content/uploads/2021/05/puding-roklet-bayi.jpg','usia'=>'9–11 Bulan'],
+    11 => ['judul'=>'Nasi Ayam Bumbu','gambar'=>'https://www.masakapahariini.com/wp-content/uploads/2022/02/nasi-ayam-bumbu.jpg','usia'=>'12+ Bulan'],
+    12 => ['judul'=>'Sup Sayur Bening','gambar'=>'sup_bening_sayur.png','usia'=>'12+ Bulan'],
+    13 => ['judul'=>'Puding Buah Segar','gambar'=>'puding_buah_segar.png','usia'=>'12+ Bulan'],
+    14 => ['judul'=>'Bolu Kukus Susu','gambar'=>'bolu_kukus_susu.png','usia'=>'12+ Bulan'],
+    15 => ['judul'=>'Puding Roti Marie','gambar'=>'pudding_roti_marie.jpg','usia'=>'12+ Bulan'],
+    16 => ['judul'=>'Kue Talam Ubi','gambar'=>'kue_talam_ubi.png','usia'=>'12+ Bulan'],
+
+    // Tambahan 3 resep untuk 9–11 Bulan
+    17 => ['judul'=>'Bola-Bola Nasi Ayam Wortel','gambar'=>'bola_nasi_ayam_wortel.png','usia'=>'9–11 Bulan'],
+    18 => ['judul'=>'Stik Rol Kentang Daun Kelor Lele','gambar'=>'stik_kelor_lele.png','usia'=>'9–11 Bulan'],
+    19 => ['judul'=>'Bola-Bola Nasi Ikan','gambar'=>'bola_nasi_ikan.png','usia'=>'9–11 Bulan'],
+
+    // Tambahan 3 resep baru untuk 6–8 Bulan
+    20 => ['judul'=>'Bubur Jagung Manis','gambar'=>'buburjagung.jpg','usia'=>'6–8 Bulan'],
+    21 => ['judul'=>'Bubur Labu Kuning Apel','gambar'=>'bubur_labu_apel.png','usia'=>'6–8 Bulan'],
+    22 => ['judul'=>'Bubur Wortel Kentang','gambar'=>'bubur_wortel_kentang.png','usia'=>'6–8 Bulan'],
+    23 => ['judul'=>'Bubur Kacang Hijau','gambar'=>'bubur_kacang_hijau.png','usia'=>'6–8 Bulan'],
+];
+
+
+@endphp
+
+        @foreach ($menus as $id => $menu)
+        <div class="menu-item bg-white rounded-xl shadow-lg border border-sky-100 overflow-hidden hover:shadow-xl transition hover:-translate-y-1" data-usia="{{ $menu['usia'] }}">
+            <a href="{{ route('gizi.show', $id) }}">
+                <img src="{{ $menu['gambar'] }}" class="w-full h-48 object-cover" alt="{{ $menu['judul'] }}" />
+            </a>
+            <div class="p-5">
+                <a href="{{ route('gizi.show', $id) }}">
+                    <h3 class="text-xl font-bold text-sky-700 mb-1">{{ $menu['judul'] }}</h3>
+                </a>
+                <p class="text-gray-500 text-sm mb-3">Resep MPASI: {{ $menu['usia'] }}</p>
+                <div class="flex items-center gap-4 mt-4">
+                    <button class="like-btn text-gray-400 hover:text-rose-500 transition"><i class="fas fa-heart text-2xl"></i></button>
+                    <button class="save-btn text-gray-400 hover:text-sky-500 transition"><i class="fas fa-bookmark text-2xl"></i></button>
+                    <button class="share-btn text-gray-400 hover:text-sky-500 transition"><i class="fas fa-share-alt text-2xl"></i></button>
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+
+</main>
+
+<footer class="bg-[#003D79] text-white text-center py-6 mt-16">
+    <p class="text-sm opacity-90">© 2025 Posyandu Sehat. Semua Hak Dilindungi.</p>
+</footer>
+
+<script>
     function filterMenu(usia, btn) {
-      const items = document.querySelectorAll('.menu-item');
-      items.forEach(item => {
-        if(usia === 'All' || item.dataset.usia === usia) {
-          item.style.display = 'block';
-          item.classList.add('opacity-0');
-          setTimeout(() => item.classList.remove('opacity-0'), 50);
-        } else {
-          item.style.display = 'none';
-        }
-      });
+        document.querySelectorAll(".menu-item").forEach(item => {
+            item.style.display = item.dataset.usia === usia ? "block" : "none";
+        });
 
-      // Highlight tombol aktif
-      filterButtons.forEach(b => {
-        b.classList.remove('bg-blue-700', 'text-white');
-        b.classList.add('bg-sky-500', 'text-white');
-      });
-      btn.classList.add('bg-blue-700', 'text-white');
+        document.querySelectorAll(".filter-btn").forEach(b => {
+            b.classList.remove("bg-sky-600", "text-white");
+            b.classList.add("bg-gray-200", "text-gray-700");
+        });
+
+        btn.classList.add("bg-sky-600", "text-white");
+        btn.classList.remove("bg-gray-200", "text-gray-700");
     }
-  </script>
 
-  <!-- Footer -->
-  <footer class="bg-blue-600 text-white text-center py-4 mt-8">
-    <p>&copy; 2025 Sistem Monitoring Posyandu. Semua hak dilindungi.</p>
-  </footer>
+    // Saat load halaman, langsung filter ke 6–8 Bulan
+    window.onload = () => {
+        const btn = document.querySelector(".filter-btn:nth-child(1)"); // tombol pertama = 6-8 bulan
+        filterMenu('6–8 Bulan', btn);
+    };
+
+    // Like / Save / Share
+    document.querySelectorAll(".like-btn").forEach(btn => btn.addEventListener("click", () => btn.classList.toggle("liked")));
+    document.querySelectorAll(".save-btn").forEach(btn => btn.addEventListener("click", () => btn.classList.toggle("saved")));
+    document.querySelectorAll(".share-btn").forEach(btn => btn.addEventListener("click", () => alert("Link menu berhasil disalin!")));
+</script>
+
+
 
 </body>
 </html>
+

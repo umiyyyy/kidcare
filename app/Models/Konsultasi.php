@@ -7,15 +7,19 @@ use Illuminate\Database\Eloquent\Model;
 
 class Konsultasi extends Model
 {
-    use HasFactory;
-
     protected $fillable = [
+        'order_id',
         'user_id',
-        'paket_id',
+        'bidan_id',
         'status',
-        'jadwal',
-        'catatan',
     ];
+
+    public function chats()
+    {
+        return $this->hasMany(KonsultasiChat::class);
+    }
+
+
 
     public function user()
     {
